@@ -1,0 +1,316 @@
+:root {
+  --bg-color: #ecf7ff;      
+  --primary-color: #64b1ff; 
+  --accent-color: #5465ff;  
+  --border-color: #1a1a1a;  
+  --text-color: #1a1a1a;
+  --card-bg: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.8)
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboard-wrapper {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 20px;
+  width: 80%;
+}
+
+.map-container {
+  position: relative; 
+  display: inline-block;
+  flex: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-top: 30px;
+}
+
+.map-container iframe{
+  width: 100%;
+  display: block;
+  filter: grayscale(100%);
+}
+
+.Pin {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    transform: translate(-50%, -100%);
+    transition: all 0.3s ease;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.Pin img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.Pin:hover {
+    width: 40px;
+    height: 50px;
+    z-index: 20; 
+    filter: drop-shadow(0 0 5px red);
+}
+
+.map-city_label {
+  backdrop-filter: blur(8px);
+  position: absolute;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(115, 115, 115);
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap; 
+  pointer-events: none; 
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 11;
+}
+
+.map-city__sign::before {
+  content: attr(data-icon) " ";
+}
+
+.Pin:hover + .map-city_label {
+  opacity: 1;
+  visibility: visible;
+  margin-top: -10px;
+}
+
+/* Pin 1 Position Htein Bin */
+.loc-1 { top: 45%; left: 35%; }
+.loc-1-label { top: 45%; left: 35%; transform: translate(-50%, 15px); }
+
+/* Pin 2 Position Yay Okkan*/
+.loc-2 { top: 65%; left: 47%; }
+.loc-2-label { top: 65%; left: 47%; transform: translate(-50%, 15px); }
+
+/* Pin 3 Position Hlaing River*/
+.loc-3 { top: 40%; left: 60%; }
+.loc-3-label { top: 40%; left: 60%; transform: translate(-50%, 15px); }
+
+/* Pin 4 FMI city*/
+.loc-4 { top: 65%; left: 63%; }
+.loc-4-label { top: 65%; left: 63%; transform: translate(-50%, 15px); }
+
+/* Pin 5r*/
+.loc-5 { top: 60%; left: 35%; }
+.loc-5-label { top: 60%; left: 35%; transform: translate(-50%, 15px); }
+
+.dashboard-card {
+  background: white;
+  box-shadow: var(--shadow);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  width: 400px;
+  height: 450px;
+  text-align: center;
+  position: relative;
+  margin-top: 30px;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 15px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: #555;
+  transition: 0.3s;
+}
+
+.btn:hover { background: #e0e0e0; }
+
+.meter-container {
+  width: 100%;
+  height: 25px;
+  background-color: #e0e0e0;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 15px;
+  transition: width 0.5s ease-in-out, background-color 0.5s ease-in-out, box-shadow 0.5s;
+}
+
+.status-display { display: none; }
+.status-display h3 { margin: 0; font-size: 1.2rem; }
+.status-display p { font-size: 0.9rem; color: #666; margin-top: 5px; }
+
+/* 1. Low / FMI City State */
+#low:checked ~ .meter-container .meter-fill {
+    width: 35%;
+    background-color: #bab714;
+    box-shadow: 0 0 15px #bab714;
+}
+#low:checked ~ .text-low { display: block; }
+#low:checked ~ .controls .btn-low { background: #bab714; color: white; }
+
+/* 2. Moderate / River Port State */
+#moderate:checked ~ .meter-container .meter-fill {
+    width: 60%;
+    background-color: #ed7321;
+    box-shadow: 0 0 15px #ed7321;
+}
+#moderate:checked ~ .text-moderate { display: block; }
+#moderate:checked ~ .controls .btn-moderate { background: #d87f11; color: white; }
+
+/* 3.Hlaing River*/
+#safe:checked ~ .meter-container .meter-fill {
+    width: 50%;
+    background-color: #ead80c;
+    box-shadow: 0 0 15px #ead80c;
+}
+#safe:checked ~ .text-safe { display: block; }
+#safe:checked ~ .controls .btn-safe { background: #ead80c; color: white; }
+
+/* 4. Unhealthy State */
+#unhealthy:checked ~ .meter-container .meter-fill {
+    width: 80%;
+    background-color: #e85810;
+    box-shadow: 0 0 15px #e85810;
+}
+#unhealthy:checked ~ .text-unhealthy { display: block; }
+#unhealthy:checked ~ .controls .btn-unhealthy { background: #e85810; color: white; }
+
+/* 5. Severe State */
+#severe:checked ~ .meter-container .meter-fill {
+    width: 90%;
+    background-color: #ff0000;
+    box-shadow: 0 0 15px #ff0000;
+}
+#severe:checked ~ .text-severe { display: block; }
+#severe:checked ~ .controls .btn-severe { background: #ff0000; color: white; }
+
+.controls {
+  height: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn {
+    width: 150px;
+    padding: 20px;
+}
+
+.instructions-section {
+    width: 100%;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(0,0,0,0.05);
+}
+
+.instructions-section h3 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.instructions-section {
+  width: 100%;
+  max-width: 1200px;
+  padding: 30px;
+  background: rgba(121, 204, 255, 0.6);
+  border-radius: 20px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.step {
+   background: white; 
+   padding: 20px; border-radius: 15px; 
+   box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+   transition: all 0.2s cubic-bezier(.36,.75,.5,.84);
+}
+
+.step:hover {
+   scale: 1.1;
+   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.step-number {
+  background: var(--primary-color);
+  color: white;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; 
+  justify-content: center;
+  font-weight: bold; margin-bottom: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+iframe {
+  pointer-events: none;
+}
+.card-container{
+  width: 90%;
+}
+@media (max-width: 1000px){
+ .dashboard-wrapper{
+  flex-direction: column;
+  align-items: center;
+ }
+ .map-container, .dashboard-card{
+  width: 100%;
+ }
+ .controls{
+  height: fit-content;
+ }
+ .dashboard-card{
+  height: fit-content;
+ }
+ .btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ }
+}
+@media (max-width: 600px) {
+  .dashboard-wrapper{
+    width: 100%;
+  }
+}

@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Rubik";
+}
+::-webkit-scrollbar{
+        display: none;
+}
+@media (min-width: 1024px) {
+    ::-webkit-scrollbar{
+    width: 12px;
+    height: 12px;
+    display: block;
+    }
+    ::-webkit-scrollbar-track{
+        position: absolute;
+        background: var(--primary);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        transition: 200ms ease;
+    }
+    ::-webkit-scrollbar-thumb:hover{
+        cursor: pointer;
+        background-color: #3843a7;
+    }
+}
+.arrow{
+    z-index: 999;
+    position: fixed;
+    text-decoration: none;
+    top: 90%;
+    right: 10px;
+    border-radius: 10px;
+    font-size: 2rem;
+    background-color: var(--accent);
+    padding: 10px;
+    width: 50px;
+    height: 50px;
+    color: var(--primary);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 150ms ease;
+    box-shadow: 0 0 10px black;
+}
+.arrow:hover{
+    background-color: var(--primary);
+    color: var(--accent);
+}
+:root{
+    --primary: #ecf7ff;
+    --secondary: #64b1ff; 
+    --accent: #5465ff;
+}
+header{
+    z-index: 999;
+    background-color: var(--secondary);
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+}
+.logo-container{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-left: 10px;
+}
+.logo-container h1{
+    color: white;
+}
+.school-logo{
+    background: url(media/edusn_logo.png) no-repeat center;
+    background-size: contain;
+    width: 150px;
+    right: 20px;
+    height: 60px;
+}
+.heading-logo{
+    width: 60px;
+    height: 60px;
+    background: url(media/website_logo_trans.ico) center no-repeat;
+    background-size: contain;
+}
+header>nav{
+    z-index: 999;
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    width: 50%;
+    height: 50px;
+    border-radius: 10px;
+}
+header>nav>ul{
+    display: flex;
+    gap: 5px;
+    list-style-type: none;
+}
+#hamburger-menu, #hamburger-menu-label{
+    display: none;
+}
+#learn-more-c{
+    display: none;
+}
+#learn-more-label{
+    display: flex;
+    gap: 5px;
+}
+#learn-more-label::after{
+    content: "▼";
+    transition: 200ms ease-out;
+}
+#learn-more-c:checked ~ #learn-more-label{
+    color: black;
+    background-color: var(--primary);
+}
+#learn-more-c:checked ~ #learn-more-label::after{
+    rotate: 180deg;
+}
+header>nav>.others>li>a, #learn-more-label{
+    display: flex;
+    margin: 5px;
+    text-decoration: none;
+    text-align: center;
+    color: white;
+    border-radius: 12px;
+    padding: 7px;
+    border: var(--primary) 1px solid;
+    transition: 150ms ease;
+}
+header .others>li>a:hover, #learn-more-label:hover{
+    background-color: var(--primary);
+    cursor: pointer;
+    color: black;
+}
+.learn-more{
+    list-style-type: none;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 10px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    width: 35%;
+    height: fit-content;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    display: none;
+    opacity: 0;
+    transition: 200ms ease-out;
+}
+.learn-more-container:has(>#learn-more-c:checked) + .learn-more{
+    display: flex;
+    opacity: 1;
+}
+.learn-more>li{
+    transition: 100ms ease-out;
+    padding: 7px;
+}
+.learn-more>li>a{
+    text-decoration: none;
+    color: white;
+}
+.learn-more>li:hover{
+    cursor: pointer;
+    backdrop-filter: brightness(60%);
+}
+/*footer*/
+footer{
+    background-color: var(--secondary);
+    width: 100%;
+    padding: 40px;
+    color: black;
+    display: flex;
+    flex-direction: column;
+}
+.main-footer{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+.about{
+    width: 33%;
+    border-right: 2px solid black;
+}
+.about p{
+    margin-top: 20px;
+    font-size: 0.9rem;
+    width: 90%;
+}
+.links{
+    width: 33%;
+    border-right: 2px solid black;
+}
+.links ul{
+    margin-top: 20px;
+}
+footer a{
+    text-decoration: none;
+    color: black;
+}
+footer li{
+    transition: 100ms ease;
+    width: fit-content;
+}
+footer li:hover{
+    transform: translateX(10px);
+    cursor: pointer;
+}
+footer ul{
+    list-style-type: none;
+    display: flex;
+    flex-direction:  column;
+    gap: 8px;
+}
+.social{
+    width: 33%;
+}
+.social ul{
+    margin-top: 20px;
+}
+.footer-subscribe{
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+.footer-subscribe p{
+    width: 450px;
+    text-align: center;
+}
+.footer-subscribe form{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+.footer-subscribe #email, .footer-subscribe #footer-sub{
+    padding: 8px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+}
+.footer-subscribe #email{
+    border: 2px solid var(--accent);
+}
+.footer-subscribe #footer-sub{
+    margin-left: 8px;
+    transition: 200ms ease-out;
+    width: 100px;
+    border: 2px solid var(--accent);
+    background-color: var(--accent);
+    color: white;
+}
+.footer-subscribe #footer-sub:hover{
+    background-color: var(--primary);
+    cursor: pointer;
+    color: var(--accent);
+}
+.footer-subscribe #email{
+    width: 350px;
+}
+footer hr{
+    margin-top: 30px;
+}
+footer>p{
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9em;
+}
+footer #email::placeholder{
+    color: gray;
+}
+header>nav>.others>li>a.nav-home, header>nav>.others>li>a.nav-register, header>nav>.others>li>a.nav-log, header>nav>.others>li>a.nav-about, header>nav>.others>li>a.nav-contact{
+    background-color: var(--primary);
+    color: black;
+}
+/*media queries*/
+@media (max-width: 600px) {
+    /*hmaburger*/
+    #hamburger-menu-label{
+        z-index: 2;
+        display: block;
+        position: relative;
+        top: -8px;
+        right: 0;
+        border-radius: 0 0 7px 7px;
+        font-size: 35px;
+        background-color: var(--secondary);
+        color: white;
+        padding: 8px;
+        padding-top: 20px;
+        cursor: pointer;
+
+    }
+    #hamburger-menu-label::after{
+        content: "☰";
+        transition: 200ms ease;
+        display: block;
+    }
+    #hamburger-menu:checked + #hamburger-menu-label::after{
+        rotate: 90deg;
+    }
+    .logo-container h1{
+        font-size: 20px;
+    }
+    header nav{
+        display: none;
+        height: fit-content;
+    }
+    header nav .others{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    header nav{
+        z-index: 1;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: 100%;
+        top: 100px;
+        left: 0;
+        transform: translate(0, 0);
+        border-radius: 0;
+        height: fit-content;
+    }
+    header>nav>.others>li>a, #learn-more-label{
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        border-bottom: 1px solid black;
+    }
+    header>nav>.others>li, #learn-more-label{
+        width: 100%;
+    }
+    #learn-more-label{
+        display: flex;
+        justify-content: space-between;
+    }
+    #hamburger-menu:checked ~ nav{
+        display: flex;
+    }
+    .learn-more{
+        width: 100%;
+        position: static;
+        height: fit-content;
+        gap: 10px;
+    }
+    .learn-more li{
+        width: 100%;
+        border-bottom: 1px solid var(--secondary);
+    }
+    /*footer*/
+    .main-footer{
+        flex-direction: column;
+    }
+    .main-footer div{
+        border: none;
+        border-bottom: 2px solid black;
+        padding: 15px;
+        width: 100%;
+    }
+    .footer-subscribe div{
+        width: 95%;
+    }
+    .footer-subscribe p{
+        width: 80%;
+    }
+    footer{
+        font-size: 0.9rem;
+    }
+}
+@media (min-width: 600px) and (max-width: 1250px) {
+    header nav{
+        width: 100%;
+        transform: translate(0, 0);
+        border-radius: 0;
+        top: 100px;
+        font-size: 1rem;
+        left: 0;
+    }
+    header>nav>ul{
+        gap: 0;
+    }
+    .learn-more{
+        margin-right: 10px;
+        width: fit-content;
+        height: fit-content;
+        left: 60%;
+    }
+    footer{
+        font-size: 0.9rem;
+    }
+    .hero-box{
+        margin-top: 200px;
+    }
+}

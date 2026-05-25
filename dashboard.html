@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Roots | Dashboard</title>
+    <link rel="stylesheet" href="header_footer.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="Polluted_area.css">
+    <link rel="icon" href="media/website_logo_trans.ico" type="image/ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <a href="#mainheader" class="arrow">🏠︎</a>
+    <header id="mainheader">
+        <!--Logo-->
+        <div class="logo-container">
+            <a href="index.html"><figure class="heading-logo"></figure></a>
+            <h1>FUTURE ROOTS</h1>
+        </div>
+        <figure class="school-logo"></figure>
+        <!--Navigation-->
+        <input type="checkbox" id="hamburger-menu">
+        <label for="hamburger-menu" id="hamburger-menu-label"></label>
+        <nav>
+            <ul class="others">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about_us.html">About Us</a></li>
+                <li><a href="contact_us.html">Contact Us</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="login.html">Log In</a></li>
+                <li class="learn-more-container"><input type="checkbox" id="learn-more-c"><label for="learn-more-c" id="learn-more-label">Learn More</label></li>
+                <ul class="learn-more">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="causes.html">Why does this happen?</a></li>
+                    <li><a href="risks.html">What are the risks?</a></li>
+                    <li><a href="prevent.html">Ways to fix this issue</a></li>
+                    <li><a href="faq.html">FAQs and answers</a></li>
+                </ul>
+            </ul>
+        </nav>
+    </header>
+    <div class="dashboard-wrapper">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d72643.20233383136!2d96.0056732454247!3d16.88390515009385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1be3059b6950d%3A0xd6800d4f4a9cec42!2sHlaingthaya%20Township%2C%20Yangon!5e0!3m2!1sen!2smm!4v1777861137181!5m2!1sen!2smm" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            
+            <a href="#card-htein-bin" class="Pin loc-1"><img src="media/red.png" alt="Pin"></a>
+            <div class="map-city_label loc-1-label"><span data-icon="🚮" class="map-city__sign">Htein Bin Dumpsite [High Risk]</span></div>
+
+            <a href="#card-yay-okkan" class="Pin loc-2"><img src="media/red.png" alt="Pin"></a>
+            <div class="map-city_label loc-2-label"><span data-icon="🏭" class="map-city__sign">Yay Okkan Ward [Severe]</span></div> 
+
+            <a href="#card-hlaing-river" class="Pin loc-3"><img src="media/red.png" alt="Pin"></a>
+            <div class="map-city_label loc-3-label"><span data-icon="🌊" class="map-city__sign">Hlaing River Border [Unhealthy]</span></div>
+
+            <a href="#card-fmi" class="Pin loc-4"><img src="media/red.png" alt="Pin"></a>
+            <div class="map-city_label loc-4-label"><span data-icon="🏘️" class="map-city__sign">FMI City [Moderate]</span></div>
+
+            <a href="#card-river-port" class="Pin loc-5"><img src="media/red.png" alt="Pin"></a>
+            <div class="map-city_label loc-5-label"><span data-icon="⚓" class="map-city__sign">River Port [Alerting]</span></div>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Zone Toxicity Level</h2>
+
+            <input type="radio" id="low" name="toxicity">
+            <input type="radio" id="moderate" name="toxicity">
+            <input type="radio" id="safe" name="toxicity" checked>
+            <input type="radio" id="unhealthy" name="toxicity">
+            <input type="radio" id="severe" name="toxicity">
+
+            <div class="meter-container">
+                <div class="meter-fill"></div>
+            </div>
+
+            <div class="status-display text-low">
+                <h3 style="color: #bab714;">Status: Moderate</h3>
+                <p>Toxicity levels are within a moderated state.</p>
+            </div>
+            <div class="status-display text-moderate">
+                <h3 style="color: #d87f11;">Status: Alerting</h3>
+                <p>Toxicity levels are within a moderated state.</p>
+            </div>
+            <div class="status-display text-safe">
+                <h3 style="color: #ead80c;">Status: Unhealthy</h3>
+                <p>Increased pollutants. Sensitive groups should avoid this area.</p>
+            </div>
+            <div class="status-display text-unhealthy">
+                <h3 style="color: #e85810;">Status: High Risk</h3>
+                <p>High particle count. E-waste burning are nearby.</p>
+            </div>
+            <div class="status-display text-severe">
+                <h3 style="color: #ff0000;">Status: SEVERE</h3>
+                <p>This place can be dangerous so you should avoid it at all cost.</p>
+            </div>
+
+            <hr style="margin: 20px 0; border: 0.5px solid #eee;">
+
+            <div class="controls">
+                <label for="low" class="btn btn-low">FMI City</label>
+                <label for="moderate" class="btn btn-moderate">River Port</label>
+                <label for="safe" class="btn btn-safe">Hlaing River</label>
+                <label for="unhealthy" class="btn btn-unhealthy">Htein Bin</label>
+                <label for="severe" class="btn btn-severe">Yay Okkan</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="instructions-section">
+        <h3><span data-icon="📖"></span> How to use the Dashboard</h3>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <p><strong>Exploring:</strong> Hover over red pins to see location toxicity levels.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <p><strong>Selection:</strong> Use dashboard buttons to view specific zone data.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <p><strong>Navigation:</strong> Click a pin to visit a detailed pollution report site.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <p><strong>Monitoring:</strong> The meter color indicates the level of environmental danger. Green to Red is going to be how we display the toxic level with green being safe and red being severe hazard.</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-container">
+    <div class="card" id="card-fmi">
+        <img src="media/fmi.png" alt="FMI City">
+        <div class="card-content">
+            <h3>FMI City</h3>
+            <p>FMI City - Air quality in FMI City is generally ranges between Good and Moderate (AQI level between 35 to 65) depending on the seasons.</p><br>
+        </div>
+    </div>
+    <div class="card" id="card-htein-bin">
+        <img src="media/hteinbin.jpg" alt="Htein Bin">
+        <div class="card-content">
+            <h3>Htein Bin</h3>
+            <p>Htein Bin - Air quality at Htein Bin Dumpsite in Hlaing Tharyar Township, Yangon, frequently register in the moderate to unhealthy range.</p><br>
+        </div>
+    </div>
+    <div class="card" id="card-hlaing-river">
+        <img src="media/hlaingriver.jpg" alt="Hlaing River">
+        <div class="card-content">
+            <h3>Hlaing River</h3>
+            <p>Hlaing River - Hlaing river's air quality ranges from moderate to poor (AQI level between 50-100) depending on the season and the time of a day.</p>
+        </div>
+    </div>
+    <div class="card" id="card-river-port">
+        <img src="media/riverport.jpg" alt=".">
+        <div class="card-content">
+            <h3>River port</h3>
+            <p>River port - The air quality in river port of Hlaing Tharyar township ranges from fair to moderate through it can be occasionally dip into unhealthy levels for sensitive groups.</p><br>
+        </div>
+    </div>
+        <div class="card" id="card-yay-okkan">
+        <img src="media/yayokkan.png" alt="Yay Okkan">
+            <div class="card-content">
+                <h3>Yay Okkan</h3>
+                <p>Yay Okkan - The air quality in the Yay Okkan area of Hlaing Thayar (Yangon) is generally in the unhealthy to severe range, with AQI readings fluctuating around 67 to 73.</p><br>
+            </div>
+        </div>
+    </div>
+    </div>
+    <footer>
+        <div class="main-footer">
+            <div class="about">
+                <h2>Future Roots</h2>
+                <p>Future Roots is a team made by creative minds from EDUSN School ready to tackle down the problems in the future. We ensure your safety and priotizes sustainability and smart usage. Learn more about us in the about us page.</p>
+            </div>
+            <div class="links">
+                <h2>Dicover</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about_us.html">About Us</a></li>
+                    <li><a href="contact_us.html">Contact Us</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="causes.html">Why does this happen?</a></li>
+                    <li><a href="risks.html">What are the risks?</a></li>
+                    <li><a href="prevent.html">Ways to fix this issue</a></li>
+                    <li><a href="faq.html">FAQs and answers</a></li>
+                    <li><a href="https://canva.link/vvb3yv76c5bpt3t" target="_blank">References</a></li>
+                    <li><a href="https://edusn.co.uk/" target="_blank">Visit EDUSN</a></li>
+                </ul>
+            </div>
+            <div class="social">
+                <h2>Socials</h2>
+                <ul>
+                    <li><a href="https://x.com/" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="https://www.tiktok.com/en-GB/" target="_blank"><i class="fab fa-tiktok"></i> Tiktok</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-subscribe">
+            <h2>Don't Miss Out!</h2>
+            <p>Be the first to hear our new stories, achievements and many more! Subscribe now for free, just a click. Thank You!</p>
+            <form>
+                <input type="email" id="email" placeholder="Enter Email Address" required>
+                <input type="submit" value="Subscribe" id="footer-sub">
+            </form>
+        </div>
+        <hr color="#000000">
+        <p>&copy; 2026 Future Roots EDUSN | All rights reserved</p>
+    </footer>
+</body>
+</html>
